@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transport Layer | TCP/IP Model</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Interactive TCP/IP Model</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">1. Application</a></li>
+                <li><a href="transport.html" class="active">2. Transport</a></li>
+                <li><a href="internet.html">3. Internet</a></li>
+                <li><a href="link.html">4. Network Access</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="badge">Layer 3</span>
+            <h1>Transport Layer</h1>
+            <p>Delivers data from one application process to another (Process-to-Process) using Port numbers, while handling reliability, segmentation, ordering, and flow control.</p>
+        </section>
+
+        <div class="card" style="margin-bottom: 2rem;">
+            <h2>Practical Comparison: TCP vs. UDP</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>TCP (Transmission Control Protocol)</th>
+                        <th>UDP (User Datagram Protocol)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Connection Type</strong></td>
+                        <td>Connection-oriented (3-Way Handshake)</td>
+                        <td>Connectionless</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Reliability</strong></td>
+                        <td>Reliable (acknowledgments, ordering, and retransmission)</td>
+                        <td>Best-effort / Unreliable (no ACKs or retransmission)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Flow & Ordering</strong></td>
+                        <td>Uses Sequence/ACK numbers and flow control</td>
+                        <td>No sequencing or flow control overhead</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Common Use Cases</strong></td>
+                        <td>HTTPS web traffic, Email (SMTP), File transfer (FTP)</td>
+                        <td>Live streaming, online gaming, VoIP / real-time voice & video</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <section class="interactive-box">
+            <h2>Interactive Simulation: Ports, Sequence/ACK & TCP vs. UDP</h2>
+            <p>Click a button below to view sample header fields and behavior:</p>
+            <button class="btn" onclick="simTcp()">Simulate TCP Segment</button>
+            <button class="btn" onclick="simUdp()">Simulate UDP Datagram</button>
+            <div class="terminal" id="transTerminal">// Choose TCP or UDP to inspect ports, sequence/ACK numbers, and delivery behavior...</div>
+        </section>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+        function simTcp() {
+            document.getElementById('transTerminal').textContent = 
+`[TCP Segment Header]
+Source Port:      54321 (Ephemeral Client Port)
+Destination Port: 443   (HTTPS Server Port)
+Sequence Number:  1001
+ACK Number:       5001
+Flags:            [SYN, ACK] -> Ordered delivery & retransmission enabled
+Window Size:      65535 bytes (Flow Control)`;
+        }
+        function simUdp() {
+            document.getElementById('transTerminal').textContent = 
+`[UDP Datagram Header]
+Source Port:      61200
+Destination Port: 27015
+Length:           512 bytes
+Checksum:         0x8f2a
+Behavior:         No connection setup, no Sequence/ACK -> Fast & low latency`;
+        }
+    </script>
+</body>
+</html>

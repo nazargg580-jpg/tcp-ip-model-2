@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Access Layer | TCP/IP Model</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Interactive TCP/IP Model</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">1. Application</a></li>
+                <li><a href="transport.html">2. Transport</a></li>
+                <li><a href="internet.html">3. Internet</a></li>
+                <li><a href="link.html" class="active">4. Network Access</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="badge">Bottom Layer - Layer 1</span>
+            <h1>Network Access / Link Layer</h1>
+            <p>Encapsulates packets into frames and transmits them across the local physical medium (such as Ethernet cables or Wi-Fi) using physical MAC addresses.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Role & Technologies</h2>
+                <ul class="protocol-list">
+                    <li><strong>Ethernet (IEEE 802.3):</strong> Wired local network frame transmission.</li>
+                    <li><strong>Wi-Fi (IEEE 802.11):</strong> Wireless local network frame transmission.</li>
+                    <li><strong>ARP:</strong> Resolves a known IPv4 address to a local MAC address.</li>
+                    <li>Transmits raw bits/signals over the physical medium.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>MAC vs. IP Across Routers</h2>
+                <ul class="protocol-list">
+                    <li><strong>Source & Destination IP:</strong> Remain unchanged end-to-end from sender to final receiver.</li>
+                    <li><strong>Source & Destination MAC:</strong> Change at every hop (e.g., PC to Router, then Router to next hop).</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="interactive-box">
+            <h2>Interactive Simulation: MAC Changes While IP Stays Constant</h2>
+            <p>Select a link segment to see how Frame MAC addresses update across a router while IP addresses remain fixed:</p>
+            <button class="btn" onclick="stage1()">Segment 1: Host to Router</button>
+            <button class="btn" onclick="stage2()">Segment 2: Router to Server</button>
+            <div class="terminal" id="linkTerminal">// Select a segment to compare Link-layer MAC addresses vs. Internet-layer IP addresses...</div>
+        </section>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+        function stage1() {
+            document.getElementById('linkTerminal').textContent = 
+`=== [Segment 1: Local Link (Host -> Router)] ===
+[Frame Header - Local Hop]
+  Source MAC (Host):        AA:BB:CC:11:22:33
+  Destination MAC (Router): 11:22:33:44:55:66
+
+[Packet Header - End-to-End]
+  Source IP (Host):         192.168.1.10
+  Destination IP (Server):  172.217.16.14`;
+        }
+        function stage2() {
+            document.getElementById('linkTerminal').textContent = 
+`=== [Segment 2: Next Link (Router -> Server)] ===
+[Frame Header - Updated MACs]
+  Source MAC (Router Egress): 99:88:77:66:55:44
+  Destination MAC (Next Hop): FF:EE:DD:CC:BB:AA
+
+[Packet Header - Unchanged IPs]
+  Source IP (Host):           192.168.1.10
+  Destination IP (Server):    172.217.16.14`;
+        }
+    </script>
+</body>
+</html>

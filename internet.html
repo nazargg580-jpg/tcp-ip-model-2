@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internet Layer | TCP/IP Model</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Interactive TCP/IP Model</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">1. Application</a></li>
+                <li><a href="transport.html">2. Transport</a></li>
+                <li><a href="internet.html" class="active">3. Internet</a></li>
+                <li><a href="link.html">4. Network Access</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="badge">Layer 2</span>
+            <h1>Internet Layer</h1>
+            <p>Handles logical addressing and packet routing across interconnected networks from the source host to the final destination through routers.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Core Functions</h2>
+                <ul class="protocol-list">
+                    <li>Assigns logical source and destination IP addresses.</li>
+                    <li>Routes packets across different networks (routing hops).</li>
+                    <li>Prevents infinite routing loops using the <strong>TTL (Time To Live)</strong> field.</li>
+                    <li>Supports diagnostics and error reporting via ICMP.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Key Protocols</h2>
+                <ul class="protocol-list">
+                    <li><strong>IPv4:</strong> 32-bit logical addressing (e.g., 192.168.1.10).</li>
+                    <li><strong>IPv6:</strong> 128-bit logical addressing for expanded address space.</li>
+                    <li><strong>ICMP:</strong> Used for diagnostic tools such as <code>ping</code> and error messages.</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="interactive-box">
+            <h2>Interactive Simulation: Packet Routing & TTL Decrement</h2>
+            <p>Step through routers to observe source/destination IP addresses and how TTL decreases at each hop:</p>
+            <button class="btn" onclick="simulateHop()">Next Hop</button>
+            <button class="btn" style="background-color: #475569; color: #fff;" onclick="resetHop()">Reset</button>
+            <div class="terminal" id="ipTerminal">Ready: Packet from Source IP 192.168.1.5 to Destination IP 8.8.8.8 | TTL = 64</div>
+        </section>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+        let step = 0;
+        const hops = [
+            "Hop 0 (Source Host) -> Source IP: 192.168.1.5 | Dest IP: 8.8.8.8 | TTL: 64",
+            "Hop 1 (Home Router) -> Source IP: 192.168.1.5 | Dest IP: 8.8.8.8 | TTL: 63 (TTL decremented by 1)",
+            "Hop 2 (ISP Router)  -> Source IP: 192.168.1.5 | Dest IP: 8.8.8.8 | TTL: 62 (TTL decremented by 1)",
+            "Hop 3 (Destination) -> Source IP: 192.168.1.5 | Dest IP: 8.8.8.8 | TTL: 61 -> Packet delivered!"
+        ];
+        function simulateHop() {
+            if (step < hops.length) {
+                document.getElementById('ipTerminal').textContent = hops[step];
+                step++;
+            } else {
+                document.getElementById('ipTerminal').textContent += "\n[Simulation complete — click Reset to replay]";
+            }
+        }
+        function resetHop() {
+            step = 0;
+            document.getElementById('ipTerminal').textContent = "Ready: Packet from Source IP 192.168.1.5 to Destination IP 8.8.8.8 | TTL = 64";
+        }
+    </script>
+</body>
+</html>

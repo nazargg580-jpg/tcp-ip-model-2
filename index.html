@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Layer | TCP/IP Model</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">Interactive TCP/IP Model</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">1. Application</a></li>
+                <li><a href="transport.html">2. Transport</a></li>
+                <li><a href="internet.html">3. Internet</a></li>
+                <li><a href="link.html">4. Network Access</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <span class="badge">Top Layer - Layer 4</span>
+            <h1>Application Layer</h1>
+            <p>Provides the direct interface between user applications (such as web browsers or email clients) and the network. It prepares, formats, and encapsulates application data before passing it down to the Transport Layer.</p>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h2>Core Responsibilities</h2>
+                <ul class="protocol-list">
+                    <li>Provides network services directly to user applications.</li>
+                    <li>Defines data formats, encoding, and encryption (such as HTTPS).</li>
+                    <li>Manages client-server communication and sessions.</li>
+                    <li>Resolves human-readable domain names into IP addresses via DNS.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>Key Protocols & Examples</h2>
+                <ul class="protocol-list">
+                    <li><strong>HTTP / HTTPS:</strong> Web browsing and transferring web pages (unencrypted / secure).</li>
+                    <li><strong>DNS:</strong> Translates domain names (e.g., example.com) into IP addresses.</li>
+                    <li><strong>DHCP:</strong> Automatically assigns IP addresses and network settings to hosts.</li>
+                    <li><strong>FTP:</strong> Transfers files between clients and servers.</li>
+                    <li><strong>SMTP:</strong> Sends outgoing email messages.</li>
+                </ul>
+            </div>
+        </div>
+
+        <section class="interactive-box">
+            <h2>Interactive Simulation: Request & Response Content (HTTP & DNS)</h2>
+            <p>Click a button below to inspect sample Application Layer message payloads:</p>
+            <button class="btn" onclick="showHttp()">Simulate HTTP GET</button>
+            <button class="btn" onclick="showDns()">Simulate DNS Query</button>
+            <div class="terminal" id="appTerminal">// Select a simulation button to inspect request and response content...</div>
+        </section>
+    </main>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('show');
+        }
+        function showHttp() {
+            document.getElementById('appTerminal').textContent = 
+`--- [HTTP Request] ---
+GET /index.html HTTP/1.1
+Host: www.alnaji-edu.iq
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+Accept: text/html
+
+--- [HTTP Response] ---
+HTTP/1.1 200 OK
+Content-Type: text/html; charset=UTF-8
+Content-Length: 4520
+<html><body><h1>Welcome to the TCP/IP Demo!</h1></body></html>`;
+        }
+        function showDns() {
+            document.getElementById('appTerminal').textContent = 
+`--- [DNS Query] ---
+Transaction ID: 0x4a2f
+Question: www.example.com | Type: A (IPv4)
+
+--- [DNS Response] ---
+Answer: www.example.com -> 93.184.216.34
+TTL: 3600 seconds`;
+        }
+    </script>
+</body>
+</html>
